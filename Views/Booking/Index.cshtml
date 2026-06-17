@@ -1,0 +1,29 @@
+@model IEnumerable<hotelmanagementsystem.Models.Booking>
+<a class="btn btn-primary"href="/Booking/Create">Book your room</a>
+<h2>Booking List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Room</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Total Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var booking in Model)
+        {
+            <tr>
+                <td>@booking.BookingId</td>
+                <td>@booking.Customer?.Name</td>
+                <td>@booking.Room?.RoomNumber</td>
+                <td>@booking.CheckInDate.ToShortDateString()</td>
+                <td>@booking.CheckOutDate.ToShortDateString()</td>
+                <td>@booking.TotalAmount</td>
+            </tr>
+        }
+    </tbody>
+</table>

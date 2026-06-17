@@ -1,0 +1,55 @@
+@model hotelmanagementsystem.Models.Booking
+
+<h2>Create Booking</h2>
+
+<form asp-action="Create" method="post">
+
+    <h3>Customer Details</h3>
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input name="customer.Name" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input name="customer.Phone" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input name="customer.Email" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <input name="customer.Address" class="form-control" required />
+    </div>
+
+    <h3>Booking Details</h3>
+
+    <div class="mb-3">
+        <label>Select Room</label>
+        <select asp-for="RoomId" class="form-control" required>
+            <option value="">-- Select Room --</option>
+            @foreach (var room in ViewBag.Rooms)
+            {
+                <option value="@room.RoomId">
+                    @room.RoomNumber - @room.RoomType - ₹@room.PricePerDay
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Check In Date</label>
+        <input asp-for="CheckInDate" type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Check Out Date</label>
+        <input asp-for="CheckOutDate" type="date" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">Create Booking</button>
+</form>

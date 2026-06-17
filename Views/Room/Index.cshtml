@@ -1,0 +1,27 @@
+<h2>Room Management</h2>
+
+<a class="btn btn-primary"href="/Room/Create">Add Room</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Room Number</th>
+            <th>Room Type</th>
+            <th>Price Per Day</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+ <tbody>
+        @foreach(var room in Model)
+        {
+            <tr>
+                <td>@room.RoomId</td>
+                <td>@room.RoomNumber</td>
+                <td>@room.RoomType</td>
+                <td>@room.PricePerDay</td>
+                <td>@room.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

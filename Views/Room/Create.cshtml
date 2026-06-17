@@ -1,0 +1,48 @@
+@model IEnumerable<hotelmanagementsystem.Models.Room>
+
+<h2>Add Room</h2>
+
+<form asp-action="Create">
+
+    <div class="mb-3">
+        <label>Room Number</label>
+        <input name="RoomNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Room Type</label>
+        <input name="RoomType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price Per Day</label>
+        <input name="PricePerDay" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <input name="Status" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+    <div class="mb-3">
+    <label>Select Room</label>
+
+   @if (Model != null && Model.Any())
+{
+    foreach (var room in Model)
+    {
+        <tr>
+            <td>@room.RoomNumber</td>
+            <td>@room.RoomType</td>
+            <td>@room.PricePerDay</td>
+            <td>@room.Status</td>
+        </tr>
+    }
+}
+</div>
+
+</form>
